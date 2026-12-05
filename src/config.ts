@@ -8,6 +8,9 @@ export const config = {
   whatsappExibicao: '+55 (51) 9 9127-2985',
   email: 'natenoetzold@gmail.com',
   instagram: 'extermi_n4te',
+  // Link de incorporação do vídeo da aula demonstrativa (ex.: https://www.youtube.com/embed/ID).
+  // Enquanto estiver vazio, o site mostra um espaço reservado.
+  videoAula: '',
 }
 
 type DadosCurso = {

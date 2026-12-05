@@ -45,7 +45,7 @@ export interface Textos {
     rotulo: string
     titulo: string
     paragrafos: string[]
-    destaques: { valor: string; legenda: string }[]
+    video: { legenda: string; emBreve: string }
   }
   aulas: { rotulo: string; titulo: string; intro: string; cards: Item[] }
   recebe: { rotulo: string; titulo: string; intro: string; itens: Item[] }
@@ -58,13 +58,12 @@ export interface Textos {
     cta: string
   }
   politicas: { rotulo: string; titulo: string; itens: Item[] }
-  comecar: { rotulo: string; titulo: string; intro: string; passos: Item[]; cta: string }
+  comecar: { rotulo: string; titulo: string; intro: string; passos: Item[] }
   duvidas: { rotulo: string; titulo: string; itens: { pergunta: string; resposta: string }[] }
   contato: {
     rotulo: string
     titulo: string
     texto: string
-    easter: string
     mensagemWhatsapp: string
     assuntoEmail: string
   }

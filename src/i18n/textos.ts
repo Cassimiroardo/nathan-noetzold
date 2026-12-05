@@ -3,7 +3,7 @@ import type { Contexto, Curso, Idioma, Textos } from './tipos'
 const nomes: Record<Idioma, Record<Curso, string>> = {
   pt: { ingles: 'inglês', portugues: 'português' },
   en: { ingles: 'English', portugues: 'Portuguese' },
-}
+} 
 
 const maiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
@@ -57,11 +57,7 @@ const pt = (c: Contexto): Textos => ({
       'Sou licenciado em Letras Português e Inglês pela Universidade do Vale do Rio dos Sinos (Unisinos) e atuo como professor de línguas adicionais há mais de 10 anos.',
       'Uso uma abordagem comunicativa, sempre relacionada às suas vivências, para desenvolver competências que você vai usar em situações reais.',
     ],
-    destaques: [
-      { valor: '10+', legenda: 'anos dando aula' },
-      { valor: 'Letras', legenda: 'Português e Inglês, Unisinos' },
-      { valor: '1:1', legenda: 'aulas particulares' },
-    ],
+    video: { legenda: 'Aula demonstrativa', emBreve: 'Vídeo em breve' },
   },
   aulas: {
     rotulo: 'Sobre as aulas',
@@ -160,7 +156,6 @@ const pt = (c: Contexto): Textos => ({
         texto: 'Começamos as aulas. E a primeira só é cobrada se você decidir continuar.',
       },
     ],
-    cta: 'Marcar a reunião',
   },
   duvidas: {
     rotulo: 'Dúvidas',
@@ -200,7 +195,6 @@ const pt = (c: Contexto): Textos => ({
     rotulo: 'Contato',
     titulo: 'Vamos conversar?',
     texto: 'Me chame pelo canal que preferir para marcarmos a reunião inicial.',
-    easter: 'É perigoso ir sozinho! Leve isto:',
     mensagemWhatsapp: `Olá, Nathan! Vi seu site e tenho interesse nas aulas de ${c.alvo}.`,
     assuntoEmail: `Aulas de ${c.alvo}`,
   },
@@ -253,11 +247,7 @@ const en = (c: Contexto): Textos => ({
       'I hold a degree in Portuguese and English Language and Literature from the University of Vale do Rio dos Sinos (Unisinos), and I have been teaching second languages for over 10 years.',
       "I use a communicative approach that is always connected to the student's experiences, aiming to develop practical communication skills for real-life situations.",
     ],
-    destaques: [
-      { valor: '10+', legenda: 'years of teaching' },
-      { valor: 'B.A.', legenda: 'Portuguese & English, Unisinos' },
-      { valor: '1:1', legenda: 'private lessons' },
-    ],
+    video: { legenda: 'Sample lesson', emBreve: 'Video coming soon' },
   },
   aulas: {
     rotulo: 'The lessons',
@@ -356,7 +346,6 @@ const en = (c: Contexto): Textos => ({
         texto: 'We start the lessons. And you only pay for the first one if you decide to continue.',
       },
     ],
-    cta: 'Book the meeting',
   },
   duvidas: {
     rotulo: 'FAQ',
@@ -397,7 +386,6 @@ const en = (c: Contexto): Textos => ({
     rotulo: 'Contact',
     titulo: "Let's talk?",
     texto: 'Reach out on whichever channel you prefer to book the first meeting.',
-    easter: "It's dangerous to go alone! Take this:",
     mensagemWhatsapp: `Hi Nathan! I saw your website and I'm interested in ${c.alvo} lessons.`,
     assuntoEmail: `${c.Alvo} lessons`,
   },
@@ -409,4 +397,25 @@ const en = (c: Contexto): Textos => ({
   flutuante: 'Chat on WhatsApp',
 })
 
-export const textos: Record<Idioma, (c: Contexto) => Textos> = { pt, en }
+// Campos que não são exibidos como texto corrido na página.
+const SEM_AJUSTE = new Set(['locale', 'mensagemWhatsapp', 'assuntoEmail'])
+
+/** Une as duas últimas palavras com espaço inquebrável, para nenhuma linha terminar com uma palavra sozinha. */
+function semViuvas<T>(valor: T, chave = ''): T {
+  if (typeof valor === 'string') {
+    if (SEM_AJUSTE.has(chave) || valor.trim().split(/\s+/).length < 4) return valor
+    return valor.replace(/ (\S+)$/, '\u00a0$1') as T
+  }
+  if (Array.isArray(valor)) return valor.map((v) => semViuvas(v, chave)) as T
+  if (valor && typeof valor === 'object') {
+    return Object.fromEntries(
+      Object.entries(valor).map(([k, v]) => [k, semViuvas(v, k)]),
+    ) as T
+  }
+  return valor
+}
+
+export const textos: Record<Idioma, (c: Contexto) => Textos> = {
+  pt: (c) => semViuvas(pt(c)),
+  en: (c) => semViuvas(en(c)),
+}

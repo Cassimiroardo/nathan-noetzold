@@ -1,6 +1,7 @@
 import { config, linkInstagram } from '../config'
 import { usePreferencias } from '../preferencias'
 import { Bau, Coracao, FadaIcone, Icone, Rupia, Triangulos } from '../zelda/icones'
+import { Velho } from '../zelda/Velho'
 
 function Titulo({ rotulo, titulo, intro }: { rotulo: string; titulo: string; intro?: string }) {
   return (
@@ -20,22 +21,29 @@ export function Sobre() {
   return (
     <section id="sobre" className="secao">
       <div className="container sobre">
-        <Titulo rotulo={t.sobre.rotulo} titulo={t.sobre.titulo} />
-        <div className="sobre__corpo">
-          <div className="sobre__texto">
-            {t.sobre.paragrafos.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <dl className="destaques">
-            {t.sobre.destaques.map((d) => (
-              <div key={d.legenda}>
-                <dt>{d.valor}</dt>
-                <dd>{d.legenda}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="sobre__texto">
+          <Titulo rotulo={t.sobre.rotulo} titulo={t.sobre.titulo} />
+          {t.sobre.paragrafos.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
         </div>
+        <figure className="video">
+          {config.videoAula ? (
+            <iframe
+              className="video__player"
+              src={config.videoAula}
+              title={t.sobre.video.legenda}
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <div className="video__vazio">
+              <span className="video__play" aria-hidden="true" />
+              <span className="video__em-breve">{t.sobre.video.emBreve}</span>
+            </div>
+          )}
+          <figcaption className="video__legenda">{t.sobre.video.legenda}</figcaption>
+        </figure>
       </div>
     </section>
   )
@@ -147,7 +155,7 @@ export function Politicas() {
 }
 
 export function Comecar() {
-  const { t, linkWhatsapp } = usePreferencias()
+  const { t } = usePreferencias()
   return (
     <section id="comecar" className="secao secao--suave">
       <div className="container">
@@ -163,12 +171,6 @@ export function Comecar() {
             </li>
           ))}
         </ol>
-        <div className="centro">
-          <a className="botao botao--primario" href={linkWhatsapp} target="_blank" rel="noreferrer">
-            <Icone.whatsapp className="botao__icone" />
-            {t.comecar.cta}
-          </a>
-        </div>
       </div>
     </section>
   )
@@ -204,17 +206,32 @@ export function Contato() {
     { nome: 'Instagram', valor: `@${config.instagram}`, href: linkInstagram, Ic: Icone.instagram },
   ]
   return (
-    <section id="contato" className="secao secao--suave">
+    <section id="contato" className="secao secao--escura">
       <div className="container contato">
         <Titulo rotulo={t.contato.rotulo} titulo={t.contato.titulo} intro={t.contato.texto} />
-        <p className="contato__easter">{t.contato.easter}</p>
+
+        <div className="contato__cena">
+          <Velho className="contato__velho" />
+          {/* Referência a Zelda: fica sempre em inglês, em qualquer idioma do site. */}
+          <p className="contato__fala" lang="en">
+            It&rsquo;s dangerous to go alone! Take&nbsp;this.
+          </p>
+        </div>
+
         <ul className="canais">
           {canais.map(({ nome, valor, href, Ic }) => (
             <li key={nome}>
               <a className="canal" href={href} target="_blank" rel="noreferrer">
-                <Ic className="canal__icone" />
-                <span className="canal__nome">{nome}</span>
-                <span className="canal__valor">{valor}</span>
+                <span className="canal__slot">
+                  <Ic className="canal__icone" />
+                </span>
+                <span className="canal__texto">
+                  <span className="canal__nome">{nome}</span>
+                  <span className="canal__valor">{valor}</span>
+                </span>
+                <span className="canal__seta" aria-hidden="true">
+                  &rarr;
+                </span>
               </a>
             </li>
           ))}
